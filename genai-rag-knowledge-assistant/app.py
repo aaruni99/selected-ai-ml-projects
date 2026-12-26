@@ -29,9 +29,11 @@ def build_index():
     if not chunks:
         raise RuntimeError(f"No .txt documents found in {DATA_DIR}")
     client = chromadb.PersistentClient(path=str(DB_DIR))
-    collection = client.get_or_create_collection("knowledge")
-    if collection.count():
-        collection.delete(where={})
+    try:
+        client.delete_collection("knowledge")
+    except Exception:
+        pass
+    collection = client.create_collection("knowledge")
     vectors = encoder.encode(chunks, normalize_embeddings=True).tolist()
     collection.add(ids=[f"chunk-{i}" for i in range(len(chunks))],
                    documents=chunks, metadatas=metadata, embeddings=vectors)
