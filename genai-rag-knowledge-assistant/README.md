@@ -10,6 +10,8 @@ python evaluate.py
 ```
 The first run downloads the embedding model. Add your own UTF-8 .txt documents under data/ to change the corpus.
 
+See [RESULTS.md](./RESULTS.md) for the executed retrieval metrics and their small-benchmark caveat.
+
 ## Evaluation and artifacts
 evaluate.py runs four hand-authored query/relevant-source pairs and writes:
 - results/retrieval_metrics.json — Recall@3, Mean Reciprocal Rank (MRR), and per-query retrieval ranks
