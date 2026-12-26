@@ -15,6 +15,8 @@ A portfolio of reproducible projects across Generative AI, classical machine lea
 
 See [TESTING.md](./TESTING.md) for commands. GitHub Actions validates all four projects on pushes and pull requests to main. Download generated JSON metrics and charts from the workflow run's **Artifacts** section.
 
+Each project folder includes an executed RESULTS.md where a run has completed, plus machine-readable evaluation output and charts in downloadable GitHub Actions artifacts. See [TESTING.md](./TESTING.md) for commands.
+
 ## Data and responsible interpretation
 
 The fraud and advanced-ML projects use seeded synthetic datasets. Healthcare NLP uses a very small hand-authored synthetic dataset. RAG is evaluated on a tiny hand-authored corpus and query set. These examples demonstrate engineering and evaluation workflows; their scores are not production benchmarks and must not be presented as results on real financial or healthcare data.
