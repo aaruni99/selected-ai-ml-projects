@@ -10,7 +10,7 @@ python evaluate.py
 ```
 The first run downloads the embedding model. Add your own UTF-8 .txt documents under data/ to change the corpus.
 
-See [RESULTS.md](./RESULTS.md) for the executed retrieval metrics and their small-benchmark caveat.
+See the [executed results report](https://github.com/aaruni99/selected-ai-ml-projects/blob/main/genai-rag-knowledge-assistant/RESULTS.md) for retrieval metrics and the small-benchmark caveat.
 
 ## Evaluation and artifacts
 evaluate.py runs four hand-authored query/relevant-source pairs and writes:
