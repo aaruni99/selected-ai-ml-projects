@@ -1,6 +1,6 @@
 # Healthcare Claims Intelligence
 
-A small text-classification demonstration for routing synthetic claim descriptions into illustrative categories. It includes a TF-IDF + logistic regression baseline and an optional Hugging Face zero-shot script.
+A text-classification demonstration for routing synthetic claim descriptions into illustrative categories. It includes a TF-IDF + logistic regression baseline and an optional Hugging Face zero-shot script.
 
 ## Run the supervised baseline
 ```bash
@@ -16,7 +16,7 @@ python zero_shot.py
 The first transformer run downloads facebook/bart-large-mnli and may require substantial memory.
 
 ## Evaluation outputs
-train.py writes results/metrics.json and results/confusion_matrix.png. It reports accuracy, macro-F1 and per-class precision/recall/F1. It also demonstrates a confidence threshold that routes uncertain sample descriptions to REVIEW.
+train.py generates 200 programmatically varied synthetic descriptions (40 per class), uses a stratified 80/20 split, and writes results/metrics.json and results/confusion_matrix.png. It reports accuracy, macro-F1 and per-class precision/recall/F1. A confidence threshold routes uncertain examples to REVIEW.
 
 ## Limitations and responsible use
-The supervised dataset contains only 15 hand-authored synthetic descriptions, with a very small held-out split. Metrics are a smoke test of the pipeline and are statistically unstable. The sample labels are illustrative, not clinical or insurance policy labels. This is not a medical tool or an automated coverage decision system. Real use requires representative labelled data, privacy controls, bias analysis, calibration and human review.
+The corpus is synthetic and generated from category-specific text patterns, so its held-out scores measure this controlled demonstration rather than generalization to real claims. It may overstate performance because the vocabulary is deliberately class-specific. This is not a medical tool or an automated coverage decision system. Real use requires representative labelled data, privacy controls, bias analysis, calibration and human review.
