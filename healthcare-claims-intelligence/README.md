@@ -1,15 +1,22 @@
 # Healthcare Claims Intelligence
 
-Illustrative claims-text classification with TF-IDF + logistic regression and an optional Hugging Face zero-shot baseline.
+A small text-classification demonstration for routing synthetic claim descriptions into illustrative categories. It includes a TF-IDF + logistic regression baseline and an optional Hugging Face zero-shot script.
 
-## Run baseline
+## Run the supervised baseline
 ```bash
 pip install -r requirements.txt
 python train.py
 ```
-## Optional transformer
+
+## Optional zero-shot baseline
 ```bash
 pip install transformers torch
 python zero_shot.py
 ```
-Low-confidence classifications are routed to REVIEW. All examples are synthetic. This is not a medical or insurance decision tool; real use requires representative labelled data, privacy safeguards, validation and human oversight.
+The first transformer run downloads facebook/bart-large-mnli and may require substantial memory.
+
+## Evaluation outputs
+train.py writes results/metrics.json and results/confusion_matrix.png. It reports accuracy, macro-F1 and per-class precision/recall/F1. It also demonstrates a confidence threshold that routes uncertain sample descriptions to REVIEW.
+
+## Limitations and responsible use
+The supervised dataset contains only 15 hand-authored synthetic descriptions, with a very small held-out split. Metrics are a smoke test of the pipeline and are statistically unstable. The sample labels are illustrative, not clinical or insurance policy labels. This is not a medical tool or an automated coverage decision system. Real use requires representative labelled data, privacy controls, bias analysis, calibration and human review.
