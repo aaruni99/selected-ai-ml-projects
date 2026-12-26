@@ -18,5 +18,7 @@ The first transformer run downloads facebook/bart-large-mnli and may require sub
 ## Evaluation outputs
 train.py generates 200 programmatically varied synthetic descriptions (40 per class), uses a stratified 80/20 split, and writes results/metrics.json and results/confusion_matrix.png. It reports accuracy, macro-F1 and per-class precision/recall/F1. A confidence threshold routes uncertain examples to REVIEW.
 
+See [RESULTS.md](./RESULTS.md) for the observed CI metrics and the important synthetic-data caveat.
+
 ## Limitations and responsible use
 The corpus is synthetic and generated from category-specific text patterns, so its held-out scores measure this controlled demonstration rather than generalization to real claims. It may overstate performance because the vocabulary is deliberately class-specific. This is not a medical tool or an automated coverage decision system. Real use requires representative labelled data, privacy controls, bias analysis, calibration and human review.
