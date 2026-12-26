@@ -24,7 +24,7 @@ def make_synthetic_claims(seed=7, per_class=40):
              ["medical clinic", "outpatient centre", "doctor office", "community clinic", "health centre"],
              ["routine evaluation", "minor illness", "care review", "preventive check", "symptom assessment"]]),
         "emergency": (
-            "Emergency department {encounter} for {incident}; {response} provided by emergency staff.",
+            "Emergency department {encounter} for {incident}; {response} provided by emergency staff in the {location}.",
             [["urgent assessment", "trauma treatment", "emergency stabilization", "acute care", "rapid evaluation"],
              ["road accident", "serious fall", "sudden chest pain", "severe injury", "acute breathing problem"],
              ["immediate treatment", "urgent monitoring", "emergency intervention", "trauma response", "acute stabilization"],
@@ -36,7 +36,7 @@ def make_synthetic_claims(seed=7, per_class=40):
              ["overnight monitoring", "three-day stay", "extended recovery", "ward observation", "continuous nursing care"],
              ["hospital ward", "surgical unit", "medical unit", "inpatient room", "recovery ward"]]),
         "pharmacy": (
-            "Pharmacy prescription claim for {medicine}; {dispensing} at the {outlet}.",
+            "Pharmacy prescription claim for {medicine}; {dispensing} at the {outlet}, including a {charge}.",
             [["antibiotic medicine", "blood pressure medication", "prescribed pain relief", "diabetes medicine", "prescription tablets"],
              ["prescription dispensing", "medicine supply", "refill processing", "drug dispensing", "prescription fulfilment"],
              ["retail pharmacy", "community chemist", "hospital pharmacy", "local drugstore", "pharmacy counter"],
